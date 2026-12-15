@@ -1,0 +1,1867 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7ff">
+  <title>Waukee Lunch League</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #261b3b;
+      --muted: #615b78;
+      --purple: #512779;
+      --purple-dark: #361653;
+      --yellow: #f5d35f;
+      --paper: #f5f7ff;
+      --card: rgb(255 255 255 / 82%);
+      --line: #e3def1;
+      --gold: #c28b08;
+      --shadow: 0 16px 42px rgb(51 40 86 / 10%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 9% 9%, rgb(204 228 255 / 52%), transparent 34rem),
+        radial-gradient(ellipse at 92% 21%, rgb(230 214 255 / 42%), transparent 35rem),
+        radial-gradient(ellipse at 50% 92%, rgb(255 239 174 / 26%), transparent 42rem),
+        var(--paper);
+      background-attachment: fixed;
+      color: var(--ink);
+      font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button, input, textarea, select { font: inherit; }
+    button, a, select { -webkit-tap-highlight-color: transparent; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 22px 28px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--purple);
+      color: white;
+      font-size: 20px;
+    }
+
+    .district-link {
+      color: var(--purple);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .district-link:hover { text-decoration: underline; }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 20px 28px 64px; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 245px;
+      padding: 38px 42px;
+      border-radius: 26px;
+      isolation: isolate;
+      background:
+        linear-gradient(132deg, #3e1d62 0%, #54277e 52%, #7051a5 100%);
+      color: white;
+      box-shadow: 0 22px 48px rgb(58 35 91 / 22%), inset 0 1px 0 rgb(255 255 255 / 32%);
+    }
+
+    .hero::after {
+      position: absolute;
+      z-index: 0;
+      right: 4%;
+      bottom: -132px;
+      width: 340px;
+      height: 340px;
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 35px rgb(255 255 255 / 4%), 0 0 0 75px rgb(255 255 255 / 4%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: 0;
+      top: 20px;
+      right: 11%;
+      width: 178px;
+      height: 178px;
+      border: 1px solid rgb(255 255 255 / 32%);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 34% 26%, rgb(255 255 255 / 74%) 0 2%, transparent 3%),
+        radial-gradient(circle at 34% 27%, rgb(255 255 255 / 24%), rgb(245 211 95 / 19%) 38%, rgb(255 255 255 / 4%) 68%);
+      box-shadow: inset 0 2px 10px rgb(255 255 255 / 28%), 0 0 36px rgb(255 255 255 / 12%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero > * { position: relative; z-index: 1; }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--yellow);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 { max-width: 590px; margin: 0; font-size: clamp(32px, 5vw, 52px); line-height: 1.05; letter-spacing: -.05em; }
+    .hero-copy { max-width: 530px; margin: 14px 0 0; color: rgb(255 255 255 / 78%); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      align-items: start;
+      gap: 22px;
+      margin-top: 24px;
+    }
+
+    .panel, .side-card {
+      border: 1px solid rgb(255 255 255 / 84%);
+      border-radius: 20px;
+      background: var(--card);
+      box-shadow: 0 10px 28px rgb(48 40 78 / 7%), inset 0 1px 0 rgb(255 255 255 / 92%);
+      backdrop-filter: blur(14px);
+    }
+
+    .panel { padding: 24px; }
+    .section-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    h2 { margin: 0; font-size: 21px; letter-spacing: -.035em; }
+    .subtle { margin: 5px 0 0; color: var(--muted); font-size: 14px; }
+
+    .profile-panel {
+      margin-top: 20px;
+      padding: 22px 24px;
+      border-left: 5px solid var(--yellow);
+      background: linear-gradient(115deg, rgb(255 255 255 / 96%), rgb(249 246 255 / 91%));
+    }
+    .profile-kicker {
+      margin: 0 0 4px;
+      color: var(--purple);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .profile-title { font-size: 25px; }
+    .profile-instructions {
+      margin: 8px 0 0;
+      color: var(--purple-dark);
+      font-size: 17px;
+      font-weight: 750;
+      line-height: 1.4;
+    }
+    .profile-note { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .profile-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+    .profile-tab {
+      min-height: 46px;
+      padding: 8px 18px;
+      border: 1px solid rgb(255 255 255 / 88%);
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fff 0%, #f5f2fb 100%);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 3px 8px rgb(60 43 90 / 7%), inset 0 1px 0 white;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+    .profile-tab:hover { transform: translateY(-1px); box-shadow: 0 6px 12px rgb(60 43 90 / 13%), inset 0 1px 0 white; }
+    .profile-tab[aria-selected="true"] {
+      border-color: #e2c34d;
+      background: linear-gradient(180deg, #7448a0 0%, var(--purple) 100%);
+      color: white;
+      box-shadow: 0 5px 13px rgb(75 31 114 / 24%), inset 0 1px 0 rgb(255 255 255 / 32%), 0 0 0 2px rgb(245 211 95 / 32%);
+    }
+    .profile-delete {
+      margin-top: 10px;
+      border-color: #d7a4a4;
+      color: #8d2929;
+    }
+    .profile-form { display: flex; align-items: end; gap: 9px; margin-top: 14px; }
+    .profile-form[hidden] { display: none; }
+    .profile-field { flex: 1; min-width: 0; }
+    .profile-field label { display: block; margin-bottom: 6px; color: var(--purple-dark); font-size: 15px; font-weight: 850; }
+    .profile-form .text-control { min-height: 48px; font-size: 16px; }
+    .profile-status {
+      min-height: 0;
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #fff4c4, #fff9e3);
+      color: var(--purple-dark);
+      font-size: 15px;
+      font-weight: 750;
+    }
+
+    .weekly-menu-panel {
+      border-top: 4px solid var(--yellow);
+      box-shadow: 0 12px 30px rgb(75 31 114 / 9%), inset 0 1px 0 white;
+    }
+    .weekly-menu-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 7px;
+      padding: 4px 9px;
+      border: 1px solid #e8d37a;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fff8d8, #fff0b5);
+      color: var(--purple-dark);
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      box-shadow: inset 0 1px 0 white, 0 2px 6px rgb(124 95 24 / 8%);
+    }
+    .weekly-menu-label::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--purple);
+      content: "";
+    }
+
+    .controls { display: flex; align-items: center; gap: 10px; margin: 22px 0 18px; }
+    .filter-control {
+      min-height: 42px;
+      border: 1px solid #dcd5e9;
+      border-radius: 11px;
+      background: linear-gradient(180deg, #fff 0%, #f8f6fc 100%);
+      color: var(--ink);
+      box-shadow: inset 0 1px 0 white, 0 2px 6px rgb(52 42 79 / 4%);
+    }
+    .filter-control { padding: 0 10px; color: var(--muted); font-size: 13px; }
+    .filter-control:last-child { margin-left: auto; }
+    .catalog-controls, .add-food-row { display: flex; gap: 10px; }
+    .catalog-controls { margin: 22px 0 18px; }
+    .search-control, .text-control {
+      min-width: 0;
+      min-height: 42px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: white;
+      color: var(--ink);
+    }
+    .search-control { flex: 1; }
+    .catalog-filter { flex: 0 0 auto; }
+
+    .menu-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      align-items: start;
+      gap: 12px;
+    }
+    .food-row {
+      display: grid;
+      grid-template-columns: 34px 54px minmax(0, 1fr);
+      align-content: start;
+      align-items: start;
+      gap: 9px;
+      min-height: 0;
+      padding: 13px;
+      border: 1px solid rgb(255 255 255 / 92%);
+      border-radius: 14px;
+      background: linear-gradient(115deg, rgb(255 255 255 / 96%), rgb(250 249 255 / 88%));
+      box-shadow: 0 3px 10px rgb(51 40 86 / 4%), inset 0 1px 0 white;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+    .food-row:hover {
+      transform: translateY(-1px);
+      border-color: #d4c6e8;
+      box-shadow: 0 8px 18px rgb(51 40 86 / 9%), inset 0 1px 0 white;
+    }
+    .food-row.is-top {
+      border-color: #e6ce6d;
+      background: linear-gradient(110deg, #fffdf4, #fff 70%);
+    }
+    .rank-number {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #fff, #e9e1f3);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: inset 0 1px 0 white, 0 2px 5px rgb(57 42 86 / 8%);
+    }
+    .is-top .rank-number { background: var(--yellow); color: var(--purple-dark); }
+    .food-photo {
+      display: grid;
+      position: relative;
+      width: 60px;
+      height: 60px;
+      overflow: hidden;
+      place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #fff, #e7e1f1);
+      color: var(--muted);
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%), 0 3px 8px rgb(50 39 80 / 11%);
+    }
+    .food-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .food-photo-representative img { object-fit: cover; }
+    .food-photo-representative::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 2px 0;
+      background: var(--yellow);
+      color: var(--purple-dark);
+      content: "Representative";
+      font-size: 6.5px;
+      font-weight: 800;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .food-photo-missing { padding: 4px; font-size: 10px; line-height: 1.15; }
+    .food-name { overflow-wrap: anywhere; font-weight: 750; }
+    .food-category {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f8f3ff, #ebe4f5);
+      color: var(--purple-dark);
+      font-size: 10px;
+      font-weight: 750;
+      line-height: 1.4;
+      box-shadow: inset 0 1px 0 white;
+    }
+    .food-comments {
+      display: grid;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 10px 11px;
+      border: 1px solid #d2c1e6;
+      border-left: 4px solid var(--purple);
+      border-radius: 12px;
+      background: linear-gradient(125deg, #f4edfb, rgb(255 255 255 / 96%));
+      box-shadow: inset 0 1px 0 white, 0 3px 9px rgb(61 36 91 / 7%);
+    }
+    .food-comments-heading {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--purple-dark);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .food-comment-count {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #7448a0, var(--purple));
+      color: white;
+      font-size: 10px;
+      letter-spacing: 0;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 35%);
+    }
+    .food-comments-empty { margin: 0; color: var(--muted); font-size: 11px; }
+    .food-comment { display: flex; gap: 6px; margin: 0; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+    .food-comment strong { flex: 0 0 auto; color: var(--purple); }
+    .food-comment-text { white-space: pre-wrap; }
+    .comment-editor { margin-top: 1px; }
+    .comment-editor summary {
+      width: fit-content;
+      padding: 4px 8px;
+      border: 1px solid #e3d3f0;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #fff, #f5effb);
+      color: var(--purple);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .food-rating-summary {
+      display: grid;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 10px 11px;
+      border: 1px solid #e5d58b;
+      border-radius: 12px;
+      background: linear-gradient(125deg, #fff9df, rgb(255 255 255 / 96%));
+      box-shadow: inset 0 1px 0 white, 0 3px 9px rgb(124 95 24 / 7%);
+    }
+    .food-rating-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .food-rating-title { color: var(--purple-dark); font-size: 12px; font-weight: 850; letter-spacing: .04em; text-transform: uppercase; }
+    .food-rating-average {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fff0ad, #f5d35f);
+      color: var(--purple-dark);
+      font-size: 11px;
+      font-weight: 850;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 80%);
+    }
+    .food-rating-yours { margin: 0; padding: 5px 7px; border-radius: 8px; background: rgb(243 237 250 / 75%); color: var(--purple-dark); font-size: 11px; font-weight: 750; }
+    .food-rating-empty { margin: 0; color: var(--muted); font-size: 11px; }
+    .food-rating-list { display: grid; gap: 4px; }
+    .food-person-rating { display: flex; align-items: center; justify-content: space-between; gap: 7px; font-size: 11px; }
+    .food-person-rating-name { color: var(--ink); font-weight: 700; overflow-wrap: anywhere; }
+    .food-person-rating-score { color: var(--purple); font-weight: 800; white-space: nowrap; }
+    .comment-form { display: grid; justify-items: start; gap: 7px; margin-top: 8px; }
+    .comment-input, .recommendation-input {
+      width: 100%;
+      min-height: 64px;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      resize: vertical;
+      color: var(--ink);
+    }
+    .comment-input { font-size: 13px; }
+    .comment-save { min-height: 34px; padding: 0 12px; font-size: 12px; }
+    .availability { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .day-chip {
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: linear-gradient(180deg, #fff8db, #fff0b8);
+      color: #624b12;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%), 0 2px 5px rgb(164 126 22 / 8%);
+    }
+    .rating {
+      display: flex;
+      grid-column: 1 / -1;
+      justify-content: flex-end;
+      gap: 2px;
+      width: 100%;
+      padding-top: 5px;
+      border-top: 1px solid rgb(219 210 235 / 65%);
+      touch-action: none;
+    }
+    .rating-feedback { margin-top: 9px; }
+    .rating-feedback-prompt { margin: 0 0 6px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .rating-feedback-options { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rating-feedback-option {
+      min-height: 30px;
+      padding: 4px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: white;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 11px;
+      line-height: 1.2;
+    }
+    .rating-feedback-option[aria-pressed="true"] { border-color: var(--purple); background: #f3edf8; color: var(--purple-dark); }
+    .star {
+      position: relative;
+      flex: 0 0 13px;
+      width: 13px;
+      height: 34px;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: transparent;
+      color: #d1c9da;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .star-glyph {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 26px;
+      transform: translateY(-50%);
+      font-size: 20px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .star-half-right .star-glyph { left: -13px; }
+    .star.active .star-glyph { color: var(--gold); }
+    .star-display { display: inline-flex; gap: 0; vertical-align: -1px; }
+    .star-display-star { color: #d1c9da; font-size: 13px; line-height: 1; }
+    .star-display-star.is-full { color: var(--gold); }
+    .star-display-star.is-half {
+      color: transparent;
+      background: linear-gradient(90deg, var(--gold) 50%, #d1c9da 50%);
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+    .star:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 3px solid #8c67b4;
+      outline-offset: 3px;
+    }
+
+    .empty-state {
+      padding: 32px 20px;
+      border: 1px dashed #d5cbe0;
+      border-radius: 16px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .empty-icon { margin-bottom: 8px; font-size: 30px; }
+    .empty-state strong { display: block; margin-bottom: 3px; color: var(--ink); }
+
+    .add-food { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .add-food label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 800; }
+    .add-food-row .text-control { flex: 1; }
+    .primary-button {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0 17px;
+      border: 0;
+      border-radius: 11px;
+      background: linear-gradient(180deg, #7950a5 0%, #512779 100%);
+      color: white;
+      font-weight: 750;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 32%), 0 5px 12px rgb(75 31 114 / 20%);
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+    .primary-button:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(180deg, #8058ab 0%, #432064 100%);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 36%), 0 8px 15px rgb(75 31 114 / 26%);
+    }
+    .helper { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .status { min-height: 20px; margin: 5px 0 0; color: var(--purple); font-size: 13px; }
+    .recommendation-form { display: grid; gap: 10px; margin-top: 20px; }
+    .recommendation-controls { display: flex; gap: 10px; }
+    .recommendation-controls .filter-control { min-height: 44px; }
+    .recommendation-input { min-height: 88px; }
+    .recommendation-list { display: grid; gap: 10px; margin-top: 18px; }
+    .recommendation-card {
+      padding: 15px;
+      border: 1px solid rgb(255 255 255 / 90%);
+      border-radius: 16px;
+      background: linear-gradient(120deg, rgb(255 255 255 / 96%), rgb(248 246 253 / 90%));
+      box-shadow: 0 4px 12px rgb(51 40 86 / 5%), inset 0 1px 0 white;
+    }
+    .recommendation-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+    .recommendation-kind { padding: 3px 8px; border-radius: 7px; background: #fff4c8; color: var(--purple); font-weight: 800; }
+    .recommendation-copy { margin: 9px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .recommendation-empty { margin: 0; color: var(--muted); font-size: 14px; }
+
+    aside { display: grid; gap: 14px; }
+    .side-card { padding: 20px; }
+    .top-pick {
+      min-height: 157px;
+      padding: 19px;
+      border-radius: 16px;
+      border: 1px solid rgb(255 255 255 / 85%);
+      background:
+        radial-gradient(circle at 88% 18%, rgb(255 255 255 / 64%) 0 3px, transparent 4px),
+        linear-gradient(145deg, #fff9dd 0%, #ffefad 100%);
+      box-shadow: inset 0 1px 0 white, 0 7px 16px rgb(190 149 30 / 11%);
+    }
+    .top-pick-label { color: var(--purple); font-size: 12px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+    .top-pick-name { margin: 9px 0 0; font-size: 22px; font-weight: 850; line-height: 1.15; letter-spacing: -.03em; }
+    .top-pick-rating { margin-top: 8px; color: #765708; letter-spacing: .08em; }
+    .side-title { margin: 0 0 7px; font-size: 15px; }
+    .side-copy { margin: 0; color: var(--muted); font-size: 13px; }
+    .source-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 43px;
+      margin-top: 14px;
+      border: 1px solid #d6c9e6;
+      border-radius: 11px;
+      background: linear-gradient(180deg, #fff, #f8f4fc);
+      color: var(--purple);
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: inset 0 1px 0 white, 0 3px 8px rgb(55 39 83 / 5%);
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+    .source-button:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(180deg, #fff, #f0e9f8);
+      box-shadow: 0 6px 12px rgb(55 39 83 / 10%), inset 0 1px 0 white;
+    }
+    .utility-button {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar { padding: 16px 18px; }
+      main { padding: 10px 18px 42px; }
+      .hero { min-height: 220px; padding: 30px 25px; border-radius: 21px; }
+      .hero::after { right: -210px; }
+      .layout { grid-template-columns: 1fr; }
+      aside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .side-card { padding: 17px; }
+    }
+
+    @media (max-width: 520px) {
+      .district-link { max-width: 125px; text-align: right; }
+      .panel { padding: 18px 14px; }
+      .section-heading { display: block; }
+      .profile-form, .recommendation-controls { align-items: stretch; flex-direction: column; }
+      .controls { flex-wrap: wrap; }
+      .filter-control { margin-left: 0; }
+      .catalog-controls { flex-wrap: wrap; }
+      .search-control { flex-basis: 100%; }
+      .catalog-filter { margin-left: 0 !important; }
+      .food-row { grid-template-columns: 30px 48px minmax(0, 1fr); gap: 8px 9px; padding: 11px; }
+      .rank-number { width: 30px; height: 30px; }
+      .food-photo { width: 48px; height: 48px; }
+      .rating { grid-column: 1 / -1; }
+      .star { flex-basis: 13px; width: 13px; }
+      .add-food-row { display: grid; }
+      aside { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span>Lunch League</span></div>
+    <a class="district-link" href="https://www.waukeeschools.org/resources/menus/" target="_blank" rel="noreferrer">Waukee 6–12 menus ↗</a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">Waukee · Grades 6–12</p>
+      <h1 id="page-title">What’s worth<br>lunch this week?</h1>
+      <p class="hero-copy">All the Waukee High lunch entrees for this week, with the days they’re served. Rate your favorites and see them rise.</p>
+    </section>
+
+    <section class="panel profile-panel" aria-label="People using this device">
+      <div class="section-heading">
+        <div>
+          <p class="profile-kicker">Start here · Step 1</p>
+          <h2 class="profile-title">Who’s rating today?</h2>
+          <p class="profile-instructions">Choose your name below, or tap New person to add one. Then rate and comment on the foods.</p>
+          <p class="profile-note">Each person has their own ratings and comments saved on this device.</p>
+        </div>
+      </div>
+      <div class="profile-tabs" id="profile-tabs" role="tablist" aria-label="Choose a person"></div>
+      <button class="utility-button profile-delete" id="delete-person" type="button" hidden>Delete selected person</button>
+      <form class="profile-form" id="profile-form" hidden>
+        <div class="profile-field">
+          <label for="profile-name">Name or nickname</label>
+          <input class="text-control" id="profile-name" type="text" maxlength="32" placeholder="Enter a name" autocomplete="off">
+        </div>
+        <button class="primary-button" type="submit">Add person</button>
+        <button class="utility-button" id="cancel-profile" type="button">Cancel</button>
+      </form>
+      <p class="status profile-status" id="profile-status" role="status"></p>
+    </section>
+
+    <div class="layout">
+      <section class="panel weekly-menu-panel" aria-labelledby="menu-title">
+        <div class="section-heading">
+          <div>
+            <p class="weekly-menu-label">This week only</p>
+            <h2 id="menu-title">Rank this week’s entrees</h2>
+            <p class="subtle">Waukee High · Lunch · December 7–11, 2026. These are this week’s entrees only; the all-time food list is below.</p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <select class="filter-control" id="date-filter" aria-label="Filter by day">
+            <option value="all">All days this week</option>
+            <option value="2026-12-07">Monday, Dec 7</option>
+            <option value="2026-12-08">Tuesday, Dec 8</option>
+            <option value="2026-12-09">Wednesday, Dec 9</option>
+            <option value="2026-12-10">Thursday, Dec 10</option>
+            <option value="2026-12-11">Friday, Dec 11</option>
+          </select>
+          <select class="filter-control" id="filter" aria-label="Filter menu items">
+            <option value="all">All items</option>
+            <option value="rated">Rated</option>
+            <option value="unrated">Not rated</option>
+          </select>
+          <select class="filter-control" id="category-filter" aria-label="Filter menu by food category">
+            <option value="all">All categories</option>
+            <option value="Chicken">Chicken</option>
+            <option value="Pizza &amp; cheesy sides">Pizza &amp; cheesy sides</option>
+            <option value="Sandwiches &amp; burgers">Sandwiches &amp; burgers</option>
+            <option value="Tacos &amp; bowls">Tacos &amp; bowls</option>
+            <option value="Breakfast">Breakfast</option>
+            <option value="Beef &amp; pork">Beef &amp; pork</option>
+            <option value="Sides &amp; other">Sides &amp; other</option>
+          </select>
+        </div>
+
+        <div class="menu-list" id="menu-list" aria-live="polite"></div>
+        <p class="status" id="status" role="status"></p>
+      </section>
+
+      <aside aria-label="Lunch highlights and menu source">
+        <section class="side-card">
+          <div class="top-pick" aria-live="polite">
+            <div class="top-pick-label">Your top-rated entree</div>
+            <div class="top-pick-name" id="top-pick-name">Waiting for ratings</div>
+            <div class="top-pick-rating" id="top-pick-rating" aria-label="No rating yet">☆☆☆☆☆</div>
+          </div>
+        </section>
+        <section class="side-card">
+          <h2 class="side-title">Menu source</h2>
+          <p class="side-copy">The weekly menu and 37-food December catalog were checked against Waukee High’s SchoolCafe lunch menu on December 8, 2026. Official SchoolCafe photos are used when available. Other catalog foods have clearly labeled representative photos marked CC0 or Public Domain through <a href="https://openverse.org/" target="_blank" rel="noreferrer">Openverse</a>; they may differ from Waukee’s portions or preparation. Use the official menu for updates.</p>
+          <a class="source-button" href="https://www.schoolcafe.com/WCSDNutrition" target="_blank" rel="noreferrer">Open SchoolCafe menu ↗</a>
+        </section>
+        <section class="side-card">
+          <h2 class="side-title">Make it your own</h2>
+          <p class="side-copy">Rate an entree from ½ to 5 stars. Tap a half-star or drag across the stars to rate.</p>
+          <p style="margin: 13px 0 0"><button class="utility-button" id="clear-ratings" type="button">Clear this person’s weekly ratings</button></p>
+        </section>
+      </aside>
+    </div>
+
+    <section class="panel" aria-labelledby="all-time-title" style="margin-top: 22px">
+      <div class="section-heading">
+        <div>
+          <h2 id="all-time-title">All-time food rankings</h2>
+          <p class="subtle">The full December Waukee High lunch catalog, ranked without dates. Add older favorites to keep building your list.</p>
+        </div>
+      </div>
+      <div class="catalog-controls">
+        <input class="search-control" id="food-search" type="search" placeholder="Search foods" aria-label="Search all foods">
+        <select class="filter-control catalog-filter" id="all-time-filter" aria-label="Filter all-time foods">
+          <option value="all">All foods</option>
+          <option value="rated">Rated</option>
+          <option value="unrated">Not rated</option>
+        </select>
+        <select class="filter-control catalog-filter" id="all-time-category-filter" aria-label="Filter all-time foods by category">
+          <option value="all">All categories</option>
+          <option value="Chicken">Chicken</option>
+          <option value="Pizza &amp; cheesy sides">Pizza &amp; cheesy sides</option>
+          <option value="Sandwiches &amp; burgers">Sandwiches &amp; burgers</option>
+          <option value="Tacos &amp; bowls">Tacos &amp; bowls</option>
+          <option value="Breakfast">Breakfast</option>
+          <option value="Beef &amp; pork">Beef &amp; pork</option>
+          <option value="Sides &amp; other">Sides &amp; other</option>
+        </select>
+      </div>
+      <div class="menu-list" id="all-time-list" aria-live="polite"></div>
+      <form class="add-food" id="add-food-form">
+        <label for="new-food">Add another all-time favorite</label>
+        <div class="add-food-row">
+          <input class="text-control" id="new-food" type="text" maxlength="100" placeholder="Food name — no date needed">
+          <button class="primary-button" type="submit">Add food</button>
+        </div>
+        <p class="helper">This adds it to your personal list, where you can rate it anytime.</p>
+      </form>
+      <p class="status" id="all-time-status" role="status"></p>
+      <p style="margin: 8px 0 0"><button class="utility-button" id="clear-all-time-ratings" type="button">Clear this person’s all-time ratings</button></p>
+    </section>
+
+    <section class="panel" aria-labelledby="recommendations-title" style="margin-top: 22px">
+      <div class="section-heading">
+        <div>
+          <h2 id="recommendations-title">Recommendations</h2>
+          <p class="subtle">Suggest a food Waukee should add, or share how you’d like a dish prepared. Everyone on this device can see them.</p>
+        </div>
+      </div>
+      <form class="recommendation-form" id="recommendation-form">
+        <div class="recommendation-controls">
+          <select class="filter-control" id="recommendation-kind" aria-label="Recommendation type">
+            <option value="Add a food">Add a food</option>
+            <option value="Cooking idea">Cooking idea</option>
+            <option value="Other suggestion">Other suggestion</option>
+          </select>
+        </div>
+        <textarea class="recommendation-input" id="recommendation-text" maxlength="500" placeholder="What should be added or cooked differently?" aria-label="Your recommendation"></textarea>
+        <button class="primary-button" id="post-recommendation" type="submit">Post recommendation</button>
+      </form>
+      <p class="status" id="recommendation-status" role="status"></p>
+      <div class="recommendation-list" id="recommendation-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const PROFILE_STORAGE_KEY = "lunch-league-waukee-high-profiles-v1";
+      const WEEK_RATINGS_KEY = "lunch-league-waukee-high-2026-12-07";
+      const ALL_TIME_RATINGS_KEY = "lunch-league-waukee-high-all-time-ratings-v1";
+      const ALL_TIME_FOODS_KEY = "lunch-league-waukee-high-all-time-foods-v1";
+      const profileTabs = document.querySelector("#profile-tabs");
+      const profileForm = document.querySelector("#profile-form");
+      const profileNameInput = document.querySelector("#profile-name");
+      const profileStatus = document.querySelector("#profile-status");
+      const cancelProfileButton = document.querySelector("#cancel-profile");
+      const deletePersonButton = document.querySelector("#delete-person");
+      const officialPhotos = {
+        "Nacho Bar Entree": "images/nacho-bar.jpg",
+        "Pork Tenderloin Sandwich": "images/pork-tenderloin.jpg",
+        "Breaded Chicken Sandwich": "images/breaded-chicken.jpg",
+        "Hamburger": "images/hamburger.jpg",
+        "Walking Taco": "images/walking-taco.jpg",
+        "Homemade Chili": "images/homemade-chili.jpg",
+        "Build-Your-Own Burrito Bowl": "images/burrito-bowl.jpg",
+        "Chicken Bowl": "images/chicken-bowl.jpg",
+        "Spicy Chicken Sandwich": "images/spicy-chicken-sandwich.jpg"
+      };
+      const representativePhotos = {
+        "Baked Potato served with ham, cheese, and/or chili": "images/representative/baked-potato.jpg",
+        "Big Daddy Buffalo Chicken Pizza": "images/representative/cheese-pizza.jpg",
+        "Big Daddy's Four Cheese Pizza": "images/representative/cheese-pizza.jpg",
+        "Big Daddy's Pepperoni Pizza": "images/representative/pepperoni-pizza.jpg",
+        "Bone-In Chicken Wings": "images/representative/chicken-tenders.jpg",
+        "Breaded Chicken Drumstick": "images/representative/chicken-tenders.jpg",
+        "Breaded Mozzarella Cheese Sticks": "images/representative/mozzarella-sticks.jpg",
+        "Cheese Stuffed Breadsticks w/ Garlic Herb Seasoning": "images/representative/mozzarella-sticks.jpg",
+        "Cheesy Bosco Sticks": "images/representative/mozzarella-sticks.jpg",
+        "Cheesy Garlic French Bread Pizza": "images/representative/cheese-pizza.jpg",
+        "Cheesy Pizza Crunchers": "images/representative/cheese-pizza.jpg",
+        "Chicken Parmesan with Rotini Noodles": "images/representative/chicken-parmesan.jpg",
+        "Chicken Tenders": "images/representative/chicken-tenders.jpg",
+        "Cook's Choice": "images/representative/school-tacos.jpg",
+        "Diced Ham": "images/representative/ham.jpg",
+        "French Toast Sticks": "images/representative/french-toast.jpg",
+        "Grape Uncrustable Entree w/ String Cheese and Crackers": "images/representative/peanut-butter-sandwich.jpg",
+        "Honey Sriracha Chicken": "images/representative/orange-chicken.jpg",
+        "Italian Beef Pasta Bake": "images/representative/mac-and-cheese.jpg",
+        "Mandarin Orange Chicken": "images/representative/orange-chicken.jpg",
+        "Pepperoni French Bread Pizza": "images/representative/pepperoni-pizza.jpg",
+        "Pork Carnita Street Tacos": "images/representative/school-tacos.jpg",
+        "Pork Sausage Patty": "images/representative/sausage.jpg",
+        "Strawberry Uncrustable Entree w/ String Cheese and Crackers": "images/representative/peanut-butter-sandwich.jpg",
+        "White Cheese Mac & Cheese": "images/representative/mac-and-cheese.jpg",
+        "Wild Mike's Cheese Bites w/ Garlic Herb Seasoning": "images/representative/mozzarella-sticks.jpg",
+        "Wild Mike's Personal Cheese Pizza": "images/representative/cheese-pizza.jpg",
+        "Wild Mike's Personal Pepperoni Pizza": "images/representative/pepperoni-pizza.jpg"
+      };
+      function getFoodPhoto(name) {
+        if (officialPhotos[name]) {
+          return { image: officialPhotos[name], representative: false };
+        }
+        const image = representativePhotos[name];
+        return { image, representative: Boolean(image) };
+      }
+      const allTimeSeed = [
+        "Baked Potato served with ham, cheese, and/or chili",
+        "Big Daddy Buffalo Chicken Pizza",
+        "Big Daddy's Four Cheese Pizza",
+        "Big Daddy's Pepperoni Pizza",
+        "Bone-In Chicken Wings",
+        "Breaded Chicken Drumstick",
+        "Breaded Chicken Sandwich",
+        "Breaded Mozzarella Cheese Sticks",
+        "Build-Your-Own Burrito Bowl",
+        "Cheese Stuffed Breadsticks w/ Garlic Herb Seasoning",
+        "Cheesy Bosco Sticks",
+        "Cheesy Garlic French Bread Pizza",
+        "Cheesy Pizza Crunchers",
+        "Chicken Bowl",
+        "Chicken Parmesan with Rotini Noodles",
+        "Chicken Tenders",
+        "Cook's Choice",
+        "Diced Ham",
+        "French Toast Sticks",
+        "Grape Uncrustable Entree w/ String Cheese and Crackers",
+        "Hamburger",
+        "Homemade Chili",
+        "Honey Sriracha Chicken",
+        "Italian Beef Pasta Bake",
+        "Mandarin Orange Chicken",
+        "Nacho Bar Entree",
+        "Pepperoni French Bread Pizza",
+        "Pork Carnita Street Tacos",
+        "Pork Sausage Patty",
+        "Pork Tenderloin Sandwich",
+        "Spicy Chicken Sandwich",
+        "Strawberry Uncrustable Entree w/ String Cheese and Crackers",
+        "Walking Taco",
+        "White Cheese Mac & Cheese",
+        "Wild Mike's Cheese Bites w/ Garlic Herb Seasoning",
+        "Wild Mike's Personal Cheese Pizza",
+        "Wild Mike's Personal Pepperoni Pizza"
+      ];
+      const foodCategories = {
+        "Chicken": [
+          "Bone-In Chicken Wings",
+          "Breaded Chicken Drumstick",
+          "Chicken Parmesan with Rotini Noodles",
+          "Chicken Tenders",
+          "Honey Sriracha Chicken",
+          "Mandarin Orange Chicken"
+        ],
+        "Pizza & cheesy sides": [
+          "Big Daddy Buffalo Chicken Pizza",
+          "Big Daddy's Four Cheese Pizza",
+          "Big Daddy's Pepperoni Pizza",
+          "Breaded Mozzarella Cheese Sticks",
+          "Cheese Stuffed Breadsticks w/ Garlic Herb Seasoning",
+          "Cheesy Bosco Sticks",
+          "Cheesy Garlic French Bread Pizza",
+          "Cheesy Pizza Crunchers",
+          "Pepperoni French Bread Pizza",
+          "White Cheese Mac & Cheese",
+          "Wild Mike's Cheese Bites w/ Garlic Herb Seasoning",
+          "Wild Mike's Personal Cheese Pizza",
+          "Wild Mike's Personal Pepperoni Pizza"
+        ],
+        "Sandwiches & burgers": [
+          "Breaded Chicken Sandwich",
+          "Grape Uncrustable Entree w/ String Cheese and Crackers",
+          "Hamburger",
+          "Pork Tenderloin Sandwich",
+          "Spicy Chicken Sandwich",
+          "Strawberry Uncrustable Entree w/ String Cheese and Crackers"
+        ],
+        "Tacos & bowls": [
+          "Build-Your-Own Burrito Bowl",
+          "Chicken Bowl",
+          "Nacho Bar Entree",
+          "Pork Carnita Street Tacos",
+          "Walking Taco"
+        ],
+        "Breakfast": ["French Toast Sticks", "Pork Sausage Patty"],
+        "Beef & pork": ["Diced Ham", "Homemade Chili", "Italian Beef Pasta Bake"],
+        "Sides & other": ["Baked Potato served with ham, cheese, and/or chili", "Cook's Choice"]
+      };
+      const foodCategoryByName = new Map(
+        Object.entries(foodCategories).flatMap(([category, foods]) =>
+          foods.map(name => [name, category])
+        )
+      );
+      function getFoodCategory(name) {
+        return foodCategoryByName.get(name) || "Sides & other";
+      }
+      const weekMenu = [
+        { date: "2026-12-07", day: "Mon", entrees: ["Cheesy Pizza Crunchers", "Grape Uncrustable Entree w/ String Cheese and Crackers", "Honey Sriracha Chicken", "Strawberry Uncrustable Entree w/ String Cheese and Crackers"] },
+        { date: "2026-12-08", day: "Tue", entrees: ["Grape Uncrustable Entree w/ String Cheese and Crackers", "Nacho Bar Entree", "Pork Tenderloin Sandwich", "Strawberry Uncrustable Entree w/ String Cheese and Crackers"] },
+        { date: "2026-12-09", day: "Wed", entrees: ["Breaded Chicken Sandwich", "French Toast Sticks", "Grape Uncrustable Entree w/ String Cheese and Crackers", "Pork Sausage Patty", "Strawberry Uncrustable Entree w/ String Cheese and Crackers"] },
+        { date: "2026-12-10", day: "Thu", entrees: ["Grape Uncrustable Entree w/ String Cheese and Crackers", "Hamburger", "Pork Carnita Street Tacos", "Strawberry Uncrustable Entree w/ String Cheese and Crackers"] },
+        { date: "2026-12-11", day: "Fri", entrees: ["Big Daddy Buffalo Chicken Pizza", "Big Daddy's Four Cheese Pizza", "Cook's Choice", "Grape Uncrustable Entree w/ String Cheese and Crackers", "Strawberry Uncrustable Entree w/ String Cheese and Crackers"] }
+      ];
+      const dateFilter = document.querySelector("#date-filter");
+      const filterInput = document.querySelector("#filter");
+      const categoryFilter = document.querySelector("#category-filter");
+      const list = document.querySelector("#menu-list");
+      const status = document.querySelector("#status");
+      const allTimeList = document.querySelector("#all-time-list");
+      const allTimeStatus = document.querySelector("#all-time-status");
+      const foodSearch = document.querySelector("#food-search");
+      const allTimeFilter = document.querySelector("#all-time-filter");
+      const allTimeCategoryFilter = document.querySelector("#all-time-category-filter");
+      const newFoodInput = document.querySelector("#new-food");
+      const topPickName = document.querySelector("#top-pick-name");
+      const topPickRating = document.querySelector("#top-pick-rating");
+      const recommendationForm = document.querySelector("#recommendation-form");
+      const recommendationKind = document.querySelector("#recommendation-kind");
+      const recommendationText = document.querySelector("#recommendation-text");
+      const recommendationList = document.querySelector("#recommendation-list");
+      const recommendationStatus = document.querySelector("#recommendation-status");
+      let storageWarning = "";
+      let state = readState();
+      let addedFoods = readAddedFoods();
+      let showNewPerson = state.profiles.length === 0;
+      let priorActiveProfileId = null;
+
+      function createId() {
+        return crypto.randomUUID();
+      }
+
+      function isRecord(value) {
+        return value !== null && typeof value === "object" && !Array.isArray(value);
+      }
+
+      function readState() {
+        try {
+          const saved = localStorage.getItem(PROFILE_STORAGE_KEY);
+          if (saved !== null) {
+            const parsed = JSON.parse(saved);
+            if (!isRecord(parsed) || !Array.isArray(parsed.profiles)) throw new Error("Invalid saved profiles");
+            const profiles = parsed.profiles
+              .filter(person => isRecord(person) && typeof person.id === "string" && typeof person.name === "string" && person.name.trim())
+              .map(person => ({
+                id: person.id,
+                name: person.name.trim(),
+                weekRatings: isRecord(person.weekRatings) ? person.weekRatings : {},
+                allTimeRatings: isRecord(person.allTimeRatings) ? person.allTimeRatings : {},
+                weekRatingFeedback: isRecord(person.weekRatingFeedback) ? person.weekRatingFeedback : {},
+                allTimeRatingFeedback: isRecord(person.allTimeRatingFeedback) ? person.allTimeRatingFeedback : {},
+                comments: isRecord(person.comments) ? person.comments : {}
+              }));
+            const activeProfileId = profiles.some(person => person.id === parsed.activeProfileId)
+              ? parsed.activeProfileId
+              : profiles[0]?.id || null;
+            const recommendations = Array.isArray(parsed.recommendations)
+              ? parsed.recommendations.filter(item =>
+                isRecord(item) && typeof item.id === "string" && typeof item.author === "string" &&
+                typeof item.kind === "string" && typeof item.text === "string" && typeof item.createdAt === "string"
+              )
+              : [];
+            return { profiles, activeProfileId, recommendations };
+          }
+
+          const previousWeekRatings = readLegacyRatings(WEEK_RATINGS_KEY);
+          const previousAllTimeRatings = readLegacyRatings(ALL_TIME_RATINGS_KEY);
+          if (Object.keys(previousWeekRatings).length || Object.keys(previousAllTimeRatings).length) {
+            const guest = {
+              id: createId(),
+              name: "Guest",
+              weekRatings: previousWeekRatings,
+              allTimeRatings: previousAllTimeRatings,
+              weekRatingFeedback: {},
+              allTimeRatingFeedback: {},
+              comments: {}
+            };
+            return { profiles: [guest], activeProfileId: guest.id, recommendations: [] };
+          }
+          return { profiles: [], activeProfileId: null, recommendations: [] };
+        } catch {
+          storageWarning = "Saved profiles and ratings could not be read from this browser.";
+          return { profiles: [], activeProfileId: null, recommendations: [] };
+        }
+      }
+
+      function readLegacyRatings(key) {
+        const saved = JSON.parse(localStorage.getItem(key) || "{}");
+        return isRecord(saved) ? saved : {};
+      }
+
+      function currentProfile() {
+        return state.profiles.find(person => person.id === state.activeProfileId) || null;
+      }
+
+      function showStatus(message, target = status) {
+        target.textContent = storageWarning || message;
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(state));
+          storageWarning = "";
+          return true;
+        } catch {
+          storageWarning = "People, ratings, comments, and recommendations could not be saved. Check this browser’s storage settings.";
+          return false;
+        }
+      }
+
+      function readAddedFoods() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(ALL_TIME_FOODS_KEY) || "[]");
+          return Array.isArray(saved) ? saved.filter(name => typeof name === "string" && name.trim()) : [];
+        } catch {
+          storageWarning = "Your added foods could not be read from this browser.";
+          return [];
+        }
+      }
+
+      function saveAddedFoods() {
+        try {
+          localStorage.setItem(ALL_TIME_FOODS_KEY, JSON.stringify(addedFoods));
+          storageWarning = "";
+        } catch {
+          storageWarning = "Your added food could not be saved in this browser. Check your storage settings.";
+        }
+      }
+
+      function getItems() {
+        const items = new Map();
+        const person = currentProfile();
+        weekMenu.forEach(({ date, day, entrees }) => {
+          entrees.forEach(name => {
+            if (!items.has(name)) {
+              items.set(name, {
+                name,
+                category: getFoodCategory(name),
+                ...getFoodPhoto(name),
+                rating: Number(person?.weekRatings[name]) || 0,
+                availability: []
+              });
+            }
+            items.get(name).availability.push({ date, day });
+          });
+        });
+        return [...items.values()];
+      }
+
+      const ratingFeedbackOptions = {
+        pizza: {
+          low: ["Not enough cheese", "Too dry", "Too greasy", "Needs more sauce", "Crust was too chewy"],
+          neutral: ["Good overall", "Could use a little more cheese", "Crust was okay", "A little greasy but tasty"],
+          high: ["Great cheese and sauce balance", "Crispy crust", "Delicious toppings", "Great cheesy flavor", "Cooked just right"]
+        },
+        chicken: {
+          low: ["Not enough seasoning", "Chicken was too dry", "Coating was soggy", "Too greasy", "The sauce didn't work"],
+          neutral: ["Good overall", "Could use more seasoning", "Could be juicier", "Could be a little crispier"],
+          high: ["Juicy and tender", "Great seasoning", "Crispy coating", "Great sauce", "Cooked just right"]
+        },
+        sandwich: {
+          low: ["Bun or bread was dry", "Not enough flavor", "Filling was tough", "Needs more toppings", "Too greasy"],
+          neutral: ["Good overall", "Could use more toppings", "Bread was okay", "Good flavor but a little dry"],
+          high: ["Juicy filling", "Fresh toppings", "Great bread and texture", "Perfectly seasoned", "Great crunch"]
+        },
+        mexican: {
+          low: ["Needs more seasoning", "Not enough toppings", "Too dry", "Too spicy", "Sauce overwhelmed the other flavors"],
+          neutral: ["Good overall", "Could use more toppings", "Seasoning was okay", "A little spicy but still good"],
+          high: ["Great seasoning", "Fresh toppings", "Great flavor balance", "Perfect spice level", "Filling and satisfying"]
+        },
+        breakfast: {
+          low: ["Too dry", "Not warm enough", "Not enough filling", "Too sweet", "Texture was off"],
+          neutral: ["Good overall", "Could be a little warmer", "Sweetness was just okay", "Texture was okay"],
+          high: ["Soft and fluffy", "Perfectly warm", "Great flavor", "Good amount of filling", "Just the right sweetness"]
+        },
+        hearty: {
+          low: ["Too dry", "Needs more seasoning", "Texture was off", "Too much sauce", "Not enough cheese or toppings"],
+          neutral: ["Good overall", "Could use more seasoning", "Texture was okay", "Sauce amount was okay"],
+          high: ["Great flavor", "Well seasoned", "Creamy and satisfying", "Great texture", "Cooked just right"]
+        },
+        general: {
+          low: ["Not enough flavor", "Too dry", "Needs more seasoning", "Texture was off", "Not cooked quite right"],
+          neutral: ["It was okay", "Could use a little more flavor", "Nothing special", "Pretty good overall"],
+          high: ["Great flavor", "Well seasoned", "Great texture", "Cooked just right", "Would eat this again"]
+        }
+      };
+
+      function isValidRating(rating) {
+        return Number.isFinite(rating) && rating >= 0.5 && rating <= 5 && Number.isInteger(rating * 2);
+      }
+
+      function formatRating(rating) {
+        return Number.isInteger(rating) ? String(rating) : rating.toFixed(1);
+      }
+
+      function createStarDisplay(rating) {
+        const display = document.createElement("span");
+        display.className = "star-display";
+        display.setAttribute("aria-hidden", "true");
+        for (let position = 1; position <= 5; position += 1) {
+          const star = document.createElement("span");
+          star.className = `star-display-star${rating >= position ? " is-full" : rating >= position - 0.5 ? " is-half" : ""}`;
+          star.textContent = "★";
+          display.append(star);
+        }
+        return display;
+      }
+
+      function ratingFeedbackLevel(rating) {
+        if (rating >= 0.5 && rating <= 2) return "low";
+        if (rating >= 2.5 && rating <= 3.5) return "neutral";
+        if (rating >= 4 && rating <= 5) return "high";
+        return null;
+      }
+
+      function feedbackOptionsForFood(name, rating) {
+        const level = ratingFeedbackLevel(rating);
+        if (!level) return [];
+
+        const foodName = name.toLocaleLowerCase();
+        let category = "general";
+        if (/pizza|cheese sticks|bosco|crunchers|breadsticks|cheese bites|mozzarella/.test(foodName)) category = "pizza";
+        else if (/taco|nacho|burrito|carnita/.test(foodName)) category = "mexican";
+        else if (/uncrustable|french toast|sausage patty/.test(foodName)) category = "breakfast";
+        else if (/chicken|wing|tender|drumstick/.test(foodName)) category = "chicken";
+        else if (/sandwich|hamburger|burger|beef/.test(foodName)) category = "sandwich";
+        else if (/bowl|potato|chili|pasta|rotini|mac & cheese/.test(foodName)) category = "hearty";
+
+        return ratingFeedbackOptions[category][level];
+      }
+
+      function feedbackMapFor(person, showAvailability) {
+        return showAvailability ? person.weekRatingFeedback : person.allTimeRatingFeedback;
+      }
+
+      function saveFoodRating(person, item, showAvailability, value) {
+        const ratings = showAvailability ? person.weekRatings : person.allTimeRatings;
+        const feedback = feedbackMapFor(person, showAvailability);
+        if (ratingFeedbackLevel(Number(ratings[item.name]) || 0) !== ratingFeedbackLevel(value)) {
+          delete feedback[item.name];
+        }
+        ratings[item.name] = value;
+        saveState();
+        if (showAvailability) {
+          render();
+          renderAllTime();
+        } else {
+          renderAllTime();
+        }
+      }
+
+      function toggleFoodFeedback(person, item, showAvailability, option) {
+        const feedback = feedbackMapFor(person, showAvailability);
+        const current = Array.isArray(feedback[item.name]) ? feedback[item.name] : [];
+        const next = current.includes(option)
+          ? current.filter(selected => selected !== option)
+          : [...current, option];
+        if (next.length) feedback[item.name] = next;
+        else delete feedback[item.name];
+        saveState();
+        if (showAvailability) {
+          render();
+          renderAllTime();
+        } else {
+          renderAllTime();
+        }
+      }
+
+      function createFoodRow(item, rankNumber, topPick, showAvailability, person, onRate, onToggleFeedback) {
+        const row = document.createElement("article");
+        row.className = `food-row${item.rating > 0 && topPick && item.name === topPick.name ? " is-top" : ""}`;
+
+        const rank = document.createElement("div");
+        rank.className = "rank-number";
+        rank.textContent = rankNumber ? `#${rankNumber}` : "—";
+        rank.setAttribute("aria-label", rankNumber ? `Rank ${rankNumber}` : "Not ranked");
+
+        const photo = document.createElement("div");
+        photo.className = "food-photo";
+        if (item.image) {
+          if (item.representative) {
+            photo.classList.add("food-photo-representative");
+            photo.title = "Representative photo; Waukee’s version may differ.";
+          }
+          const image = document.createElement("img");
+          image.src = item.image;
+          image.alt = item.representative
+            ? `Representative photo of ${item.name}; Waukee’s version may differ.`
+            : `SchoolCafe photo of ${item.name}`;
+          image.loading = "lazy";
+          photo.append(image);
+        } else {
+          photo.classList.add("food-photo-missing");
+          photo.textContent = "No menu photo";
+          photo.setAttribute("aria-label", "No SchoolCafe photo available");
+        }
+
+        const details = document.createElement("div");
+        const name = document.createElement("div");
+        name.className = "food-name";
+        name.textContent = item.name;
+        const category = document.createElement("span");
+        category.className = "food-category";
+        category.textContent = item.category || getFoodCategory(item.name);
+        details.append(name, category);
+
+        const ratingContributions = state.profiles
+          .map(profile => {
+            const ratings = showAvailability ? profile.weekRatings : profile.allTimeRatings;
+            const rating = Number(ratings[item.name]);
+            return {
+              id: profile.id,
+              name: profile.name,
+              rating: isValidRating(rating) ? rating : 0
+            };
+          })
+          .filter(contribution => contribution.rating > 0);
+        const averageRating = ratingContributions.length
+          ? ratingContributions.reduce((sum, contribution) => sum + contribution.rating, 0) / ratingContributions.length
+          : null;
+        const ratingPanel = document.createElement("section");
+        ratingPanel.className = "food-rating-summary";
+        ratingPanel.setAttribute("aria-label", `Ratings for ${item.name}`);
+        const ratingHeading = document.createElement("div");
+        ratingHeading.className = "food-rating-heading";
+        const ratingTitle = document.createElement("span");
+        ratingTitle.className = "food-rating-title";
+        ratingTitle.textContent = "Ratings";
+        const averageLabel = document.createElement("span");
+        averageLabel.className = "food-rating-average";
+        averageLabel.textContent = averageRating === null
+          ? "No ratings yet"
+          : `${Number(averageRating.toFixed(2))} / 5 average`;
+        ratingHeading.append(ratingTitle, averageLabel);
+        const yourRating = document.createElement("p");
+        yourRating.className = "food-rating-yours";
+        yourRating.textContent = person
+          ? `Your rating (${person.name}): ${item.rating ? `${formatRating(item.rating)} / 5` : "Not rated yet"}`
+          : "Choose a person to see your rating.";
+        ratingPanel.append(ratingHeading, yourRating);
+        if (ratingContributions.length) {
+          const ratingList = document.createElement("div");
+          ratingList.className = "food-rating-list";
+          ratingContributions.forEach(contribution => {
+            const row = document.createElement("div");
+            row.className = "food-person-rating";
+            const author = document.createElement("span");
+            author.className = "food-person-rating-name";
+            author.textContent = contribution.id === person?.id
+              ? `${contribution.name} (you)`
+              : contribution.name;
+            const score = document.createElement("span");
+            score.className = "food-person-rating-score";
+            score.append(
+              createStarDisplay(contribution.rating),
+              document.createTextNode(` ${formatRating(contribution.rating)}/5`)
+            );
+            score.setAttribute("aria-label", `${formatRating(contribution.rating)} out of 5 stars`);
+            row.append(author, score);
+            ratingList.append(row);
+          });
+          ratingPanel.append(ratingList);
+        } else {
+          const emptyRatings = document.createElement("p");
+          emptyRatings.className = "food-rating-empty";
+          emptyRatings.textContent = "Be the first to rate this food.";
+          ratingPanel.append(emptyRatings);
+        }
+        details.append(ratingPanel);
+
+        const feedbackMap = person ? feedbackMapFor(person, showAvailability) : {};
+        const selectedFeedback = Array.isArray(feedbackMap[item.name]) ? feedbackMap[item.name] : [];
+        const comments = state.profiles
+          .map(profile => ({ name: profile.name, text: profile.comments[item.name] }))
+          .filter(comment => typeof comment.text === "string" && comment.text.trim());
+        const commentPanel = document.createElement("section");
+        commentPanel.className = "food-comments";
+        commentPanel.setAttribute("aria-label", `Comments on ${item.name}`);
+        const commentHeading = document.createElement("div");
+        commentHeading.className = "food-comments-heading";
+        const commentTitle = document.createElement("span");
+        commentTitle.textContent = "Comments";
+        const commentCount = document.createElement("span");
+        commentCount.className = "food-comment-count";
+        commentCount.textContent = String(comments.length);
+        commentHeading.append(commentTitle, commentCount);
+        commentPanel.append(commentHeading);
+        if (!comments.length) {
+          const emptyComments = document.createElement("p");
+          emptyComments.className = "food-comments-empty";
+          emptyComments.textContent = "No comments yet.";
+          commentPanel.append(emptyComments);
+        }
+        comments.forEach(comment => {
+          const paragraph = document.createElement("p");
+          paragraph.className = "food-comment";
+          const author = document.createElement("strong");
+          author.textContent = comment.name;
+          const text = document.createElement("span");
+          text.className = "food-comment-text";
+          text.textContent = comment.text;
+          paragraph.append(author, text);
+          commentPanel.append(paragraph);
+        });
+
+        const commentEditor = document.createElement("details");
+        commentEditor.className = "comment-editor";
+        const commentSummary = document.createElement("summary");
+        commentSummary.textContent = person?.comments[item.name] ? "Edit your comment" : "Add a comment";
+        commentEditor.append(commentSummary);
+        const commentForm = document.createElement("form");
+        commentForm.className = "comment-form";
+        const commentInput = document.createElement("textarea");
+        commentInput.className = "comment-input";
+        commentInput.maxLength = 280;
+        commentInput.placeholder = person ? "What do you think about this food?" : "Choose or add a person to comment";
+        commentInput.value = person?.comments[item.name] || "";
+        commentInput.disabled = !person;
+        commentInput.setAttribute("aria-label", `Comment on ${item.name}`);
+        const commentSave = document.createElement("button");
+        commentSave.className = "primary-button comment-save";
+        commentSave.type = "submit";
+        commentSave.textContent = "Save comment";
+        commentSave.disabled = !person;
+        commentForm.append(commentInput, commentSave);
+        commentForm.addEventListener("submit", event => {
+          event.preventDefault();
+          if (!person) return;
+          const text = commentInput.value.trim();
+          if (text) person.comments[item.name] = text;
+          else delete person.comments[item.name];
+          saveState();
+          showStatus(text ? "Comment saved." : "Comment removed.", profileStatus);
+          render();
+          renderAllTime();
+        });
+        commentEditor.append(commentForm);
+        commentPanel.append(commentEditor);
+        details.append(commentPanel);
+
+        if (showAvailability) {
+          const availability = document.createElement("div");
+          availability.className = "availability";
+          item.availability.forEach(({ date, day }) => {
+            const dateLabel = new Date(`${date}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+            const chip = document.createElement("span");
+            chip.className = "day-chip";
+            chip.textContent = `${day} · ${dateLabel}`;
+            availability.append(chip);
+          });
+          details.append(availability);
+        }
+
+        const feedbackOptions = person ? feedbackOptionsForFood(item.name, item.rating) : [];
+        if (feedbackOptions.length) {
+          const feedbackPanel = document.createElement("div");
+          feedbackPanel.className = "rating-feedback";
+          feedbackPanel.setAttribute("role", "group");
+          feedbackPanel.setAttribute("aria-label", `Choose feedback for ${item.name}`);
+          const prompt = document.createElement("p");
+          prompt.className = "rating-feedback-prompt";
+          const feedbackLevel = ratingFeedbackLevel(item.rating);
+          prompt.textContent = feedbackLevel === "low"
+            ? "What could be better? Pick any that fit."
+            : feedbackLevel === "high"
+              ? "What did you like? Pick any that fit."
+              : "What influenced this rating? Pick any that fit.";
+          const options = document.createElement("div");
+          options.className = "rating-feedback-options";
+          feedbackOptions.forEach(option => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "rating-feedback-option";
+            button.textContent = option;
+            button.setAttribute("aria-pressed", String(selectedFeedback.includes(option)));
+            button.addEventListener("click", () => onToggleFeedback(option));
+            options.append(button);
+          });
+          feedbackPanel.append(prompt, options);
+          details.append(feedbackPanel);
+        }
+
+        const rating = document.createElement("div");
+        rating.className = "rating";
+        rating.setAttribute("role", "group");
+        rating.setAttribute("aria-label", `Rate ${item.name}`);
+        let isDraggingRating = false;
+        let draggedRatingValue = null;
+        let suppressPointerClick = false;
+        const updateRatingPreview = value => {
+          rating.querySelectorAll(".star").forEach(button => {
+            const active = Number(button.dataset.rating) <= value;
+            button.classList.toggle("active", active);
+            button.querySelector(".star-glyph").textContent = active ? "★" : "☆";
+          });
+        };
+        const starAtPointer = event => {
+          const element = document.elementFromPoint(event.clientX, event.clientY);
+          const star = element?.closest(".star");
+          return star && rating.contains(star) ? star : null;
+        };
+        rating.addEventListener("pointerdown", event => {
+          if (!person || !event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+          const star = event.target.closest(".star");
+          if (!star) return;
+          isDraggingRating = true;
+          draggedRatingValue = Number(star.dataset.rating);
+          rating.setPointerCapture(event.pointerId);
+          updateRatingPreview(draggedRatingValue);
+          event.preventDefault();
+        });
+        rating.addEventListener("pointermove", event => {
+          if (!isDraggingRating) return;
+          const star = starAtPointer(event);
+          if (!star) return;
+          draggedRatingValue = Number(star.dataset.rating);
+          updateRatingPreview(draggedRatingValue);
+        });
+        rating.addEventListener("pointerup", event => {
+          if (!isDraggingRating) return;
+          const star = starAtPointer(event);
+          if (star) draggedRatingValue = Number(star.dataset.rating);
+          isDraggingRating = false;
+          const value = draggedRatingValue;
+          suppressPointerClick = true;
+          requestAnimationFrame(() => { suppressPointerClick = false; });
+          onRate(value);
+        });
+        rating.addEventListener("pointercancel", () => {
+          isDraggingRating = false;
+          draggedRatingValue = null;
+          updateRatingPreview(item.rating);
+        });
+        for (let halfStep = 1; halfStep <= 10; halfStep += 1) {
+          const value = halfStep / 2;
+          const leftHalf = halfStep % 2 === 1;
+          const star = document.createElement("button");
+          star.type = "button";
+          star.className = `star ${leftHalf ? "star-half-left" : "star-half-right"}${value <= item.rating ? " active" : ""}`;
+          star.dataset.rating = String(value);
+          const glyph = document.createElement("span");
+          glyph.className = "star-glyph";
+          glyph.textContent = value <= item.rating ? "★" : "☆";
+          star.append(glyph);
+          star.setAttribute("aria-label", person
+            ? `${formatRating(value)} out of 5 stars`
+            : `Add a person before rating ${formatRating(value)} out of 5 stars`);
+          star.setAttribute("aria-pressed", String(item.rating === value));
+          if (!person) star.title = "Add a person above to enable ratings.";
+          star.addEventListener("click", () => {
+            if (suppressPointerClick) return;
+            if (!person) {
+              showStatus("Add your name or nickname above and click Add person to enable ratings.", profileStatus);
+              profileNameInput.focus();
+              return;
+            }
+            onRate(value);
+          });
+          rating.append(star);
+        }
+
+        row.append(rank, photo, details, rating);
+        return row;
+      }
+
+      function render() {
+        const items = getItems();
+        const person = currentProfile();
+        if (storageWarning) showStatus("", status);
+        const ranked = [...items].sort((a, b) => (b.rating || 0) - (a.rating || 0) || a.name.localeCompare(b.name));
+        const ratedItems = ranked.filter(item => item.rating > 0);
+        const topPick = ratedItems[0];
+        topPickName.textContent = topPick ? topPick.name : "Waiting for ratings";
+        topPickRating.replaceChildren(createStarDisplay(topPick ? topPick.rating : 0));
+        topPickRating.setAttribute("aria-label", topPick ? `${formatRating(topPick.rating)} out of 5 stars` : "No rating yet");
+
+        const ratingFilter = filterInput.value;
+        const selectedCategory = categoryFilter.value;
+        const selectedDate = dateFilter.value;
+        const visibleItems = ranked.filter(item =>
+          (ratingFilter === "all" || (ratingFilter === "rated" ? item.rating > 0 : !item.rating)) &&
+          (selectedCategory === "all" || item.category === selectedCategory) &&
+          (selectedDate === "all" || item.availability.some(day => day.date === selectedDate))
+        );
+        list.replaceChildren();
+
+        if (visibleItems.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.innerHTML = '<div class="empty-icon" aria-hidden="true">☆</div><strong>No entrees match these filters</strong>Try another day or rating filter.';
+          list.append(empty);
+        } else {
+          visibleItems.forEach(item => list.append(createFoodRow(
+            item,
+            item.rating ? ratedItems.findIndex(rated => rated.name === item.name) + 1 : 0,
+            topPick,
+            true,
+            person,
+            value => {
+              if (!person) return;
+              saveFoodRating(person, item, true, value);
+            },
+            option => {
+              if (!person) return;
+              toggleFoodFeedback(person, item, true, option);
+            }
+          )));
+        }
+        if (storageWarning) showStatus("", status);
+      }
+
+      function getAllTimeItems() {
+        const names = [...new Set([...allTimeSeed, ...addedFoods])];
+        const person = currentProfile();
+        return names.map(name => ({
+          name,
+          category: getFoodCategory(name),
+          ...getFoodPhoto(name),
+          rating: Number(person?.allTimeRatings[name]) || 0
+        }));
+      }
+
+      function renderAllTime() {
+        const person = currentProfile();
+        const search = foodSearch.value.trim().toLocaleLowerCase();
+        const ratingFilter = allTimeFilter.value;
+        const selectedCategory = allTimeCategoryFilter.value;
+        const items = getAllTimeItems()
+          .sort((a, b) => (b.rating || 0) - (a.rating || 0) || a.name.localeCompare(b.name));
+        const ratedItems = items.filter(item => item.rating > 0);
+        const visibleItems = items.filter(item =>
+          item.name.toLocaleLowerCase().includes(search) &&
+          (selectedCategory === "all" || item.category === selectedCategory) &&
+          (ratingFilter === "all" || (ratingFilter === "rated" ? item.rating > 0 : !item.rating))
+        );
+        allTimeList.replaceChildren();
+
+        if (visibleItems.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.innerHTML = '<div class="empty-icon" aria-hidden="true">☆</div><strong>No foods match your search</strong>Try another name or filter.';
+          allTimeList.append(empty);
+        } else {
+          visibleItems.forEach(item => allTimeList.append(createFoodRow(
+            item,
+            item.rating ? ratedItems.findIndex(rated => rated.name === item.name) + 1 : 0,
+            ratedItems[0],
+            false,
+            person,
+            value => {
+              if (!person) return;
+              saveFoodRating(person, item, false, value);
+            },
+            option => {
+              if (!person) return;
+              toggleFoodFeedback(person, item, false, option);
+            }
+          )));
+        }
+
+        if (storageWarning) showStatus("", allTimeStatus);
+      }
+
+      function renderProfiles() {
+        profileTabs.replaceChildren();
+        state.profiles.forEach(person => {
+          const tab = document.createElement("button");
+          tab.type = "button";
+          tab.className = "profile-tab";
+          tab.setAttribute("role", "tab");
+          tab.setAttribute("aria-selected", String(person.id === state.activeProfileId && !showNewPerson));
+          tab.textContent = person.name;
+          tab.addEventListener("click", () => {
+            state.activeProfileId = person.id;
+            showNewPerson = false;
+            saveState();
+            renderAll();
+          });
+          profileTabs.append(tab);
+        });
+
+        const newPersonTab = document.createElement("button");
+        newPersonTab.type = "button";
+        newPersonTab.className = "profile-tab";
+        newPersonTab.setAttribute("role", "tab");
+        newPersonTab.setAttribute("aria-selected", String(showNewPerson));
+        newPersonTab.textContent = "New person";
+        newPersonTab.addEventListener("click", () => {
+          priorActiveProfileId = state.activeProfileId;
+          state.activeProfileId = null;
+          showNewPerson = true;
+          saveState();
+          renderAll();
+          profileNameInput.focus();
+        });
+        profileTabs.append(newPersonTab);
+
+        profileForm.hidden = !showNewPerson;
+        cancelProfileButton.hidden = state.profiles.length === 0;
+        deletePersonButton.hidden = !currentProfile();
+        if (storageWarning) showStatus("", profileStatus);
+        else if (!currentProfile()) showStatus("Add a name to start rating and posting recommendations.", profileStatus);
+        else showStatus(`Currently rating as ${currentProfile().name}.`, profileStatus);
+      }
+
+      deletePersonButton.addEventListener("click", () => {
+        const person = currentProfile();
+        if (!person) return;
+        const confirmed = window.confirm(
+          `Delete ${person.name}? This also removes their ratings, comments, and recommendations. This cannot be undone.`
+        );
+        if (!confirmed) return;
+
+        state.profiles = state.profiles.filter(profile => profile.id !== person.id);
+        state.recommendations = state.recommendations.filter(item => item.author !== person.name);
+        state.activeProfileId = state.profiles[0]?.id || null;
+        priorActiveProfileId = state.activeProfileId;
+        showNewPerson = state.profiles.length === 0;
+        saveState();
+        renderAll();
+      });
+
+      function renderRecommendations() {
+        const person = currentProfile();
+        recommendationKind.disabled = !person;
+        recommendationText.disabled = !person;
+        document.querySelector("#post-recommendation").disabled = !person;
+        recommendationList.replaceChildren();
+
+        if (storageWarning) showStatus("", recommendationStatus);
+        else if (!person) showStatus("Choose or add a person before posting a recommendation.", recommendationStatus);
+        else if (recommendationStatus.textContent === "Choose or add a person before posting a recommendation.") {
+          showStatus("", recommendationStatus);
+        }
+
+        const recommendations = [...state.recommendations].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        if (!recommendations.length) {
+          const empty = document.createElement("p");
+          empty.className = "recommendation-empty";
+          empty.textContent = "No recommendations yet. Be the first to share an idea.";
+          recommendationList.append(empty);
+          return;
+        }
+
+        recommendations.forEach(item => {
+          const card = document.createElement("article");
+          card.className = "recommendation-card";
+          const meta = document.createElement("div");
+          meta.className = "recommendation-meta";
+          const kind = document.createElement("span");
+          kind.className = "recommendation-kind";
+          kind.textContent = item.kind;
+          const author = document.createElement("strong");
+          author.textContent = item.author;
+          const date = document.createElement("time");
+          date.dateTime = item.createdAt;
+          date.textContent = new Date(item.createdAt).toLocaleString();
+          meta.append(kind, author, date);
+          const text = document.createElement("p");
+          text.className = "recommendation-copy";
+          text.textContent = item.text;
+          card.append(meta, text);
+          recommendationList.append(card);
+        });
+      }
+
+      function renderAll() {
+        renderProfiles();
+        render();
+        renderAllTime();
+        renderRecommendations();
+      }
+
+      dateFilter.addEventListener("change", render);
+      filterInput.addEventListener("change", render);
+      categoryFilter.addEventListener("change", render);
+      foodSearch.addEventListener("input", renderAllTime);
+      allTimeFilter.addEventListener("change", renderAllTime);
+      allTimeCategoryFilter.addEventListener("change", renderAllTime);
+
+      profileForm.addEventListener("submit", event => {
+        event.preventDefault();
+        const name = profileNameInput.value.trim();
+        if (!name) {
+          showStatus("Enter a name or nickname.", profileStatus);
+          profileNameInput.focus();
+          return;
+        }
+        if (state.profiles.some(person => person.name.toLocaleLowerCase() === name.toLocaleLowerCase())) {
+          showStatus("That name is already on this device. Choose a different name.", profileStatus);
+          profileNameInput.focus();
+          return;
+        }
+        const person = {
+          id: createId(),
+          name,
+          weekRatings: {},
+          allTimeRatings: {},
+          weekRatingFeedback: {},
+          allTimeRatingFeedback: {},
+          comments: {}
+        };
+        state.profiles.push(person);
+        state.activeProfileId = person.id;
+        showNewPerson = false;
+        profileNameInput.value = "";
+        saveState();
+        renderAll();
+      });
+
+      cancelProfileButton.addEventListener("click", () => {
+        state.activeProfileId = state.profiles.some(person => person.id === priorActiveProfileId)
+          ? priorActiveProfileId
+          : state.profiles[0]?.id || null;
+        showNewPerson = false;
+        saveState();
+        renderAll();
+      });
+
+      document.querySelector("#add-food-form").addEventListener("submit", event => {
+        event.preventDefault();
+        const name = newFoodInput.value.trim();
+        if (!name) {
+          showStatus("Enter a food name to add.", allTimeStatus);
+          newFoodInput.focus();
+          return;
+        }
+        const existingNames = getAllTimeItems().map(item => item.name.toLocaleLowerCase());
+        if (existingNames.includes(name.toLocaleLowerCase())) {
+          showStatus("That food is already in your all-time list.", allTimeStatus);
+          return;
+        }
+        addedFoods.push(name);
+        saveAddedFoods();
+        newFoodInput.value = "";
+        showStatus(`Added ${name} to your all-time list.`, allTimeStatus);
+        renderAllTime();
+      });
+
+      recommendationForm.addEventListener("submit", event => {
+        event.preventDefault();
+        const person = currentProfile();
+        const text = recommendationText.value.trim();
+        if (!person) {
+          showStatus("Choose or add a person before posting a recommendation.", recommendationStatus);
+          return;
+        }
+        if (!text) {
+          showStatus("Write a recommendation before posting.", recommendationStatus);
+          recommendationText.focus();
+          return;
+        }
+        state.recommendations.push({
+          id: createId(),
+          author: person.name,
+          kind: recommendationKind.value,
+          text,
+          createdAt: new Date().toISOString()
+        });
+        if (saveState()) {
+          recommendationText.value = "";
+          showStatus("Recommendation posted.", recommendationStatus);
+          renderRecommendations();
+        } else {
+          state.recommendations.pop();
+          showStatus("", recommendationStatus);
+        }
+      });
+
+      document.querySelector("#clear-ratings").addEventListener("click", () => {
+        const person = currentProfile();
+        if (!person) {
+          showStatus("Choose a person before clearing ratings.");
+          return;
+        }
+        if (!Object.keys(person.weekRatings).length) {
+          showStatus("There are no weekly ratings to clear.");
+          return;
+        }
+        person.weekRatings = {};
+        person.weekRatingFeedback = {};
+        saveState();
+        showStatus(`${person.name}’s weekly ratings have been cleared.`);
+        renderAll();
+      });
+      document.querySelector("#clear-all-time-ratings").addEventListener("click", () => {
+        const person = currentProfile();
+        if (!person) {
+          showStatus("Choose a person before clearing ratings.", allTimeStatus);
+          return;
+        }
+        if (!Object.keys(person.allTimeRatings).length) {
+          showStatus("There are no all-time ratings to clear.", allTimeStatus);
+          return;
+        }
+        person.allTimeRatings = {};
+        person.allTimeRatingFeedback = {};
+        saveState();
+        showStatus(`${person.name}’s all-time ratings have been cleared.`, allTimeStatus);
+        renderAll();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

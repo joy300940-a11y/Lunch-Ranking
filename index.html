@@ -211,6 +211,50 @@
       font-size: 15px;
       font-weight: 750;
     }
+    .welcome-screen {
+      display: grid;
+      min-height: calc(100svh - 82px);
+      place-items: center;
+      padding: 20px 28px 56px;
+    }
+    .welcome-card {
+      width: min(100%, 520px);
+      padding: 30px;
+      border: 1px solid rgb(255 255 255 / 90%);
+      border-radius: 20px;
+      background: var(--card);
+      box-shadow: var(--shadow), inset 0 1px 0 white;
+      backdrop-filter: blur(14px);
+    }
+    .welcome-title { margin: 0; color: var(--ink); font-size: 32px; line-height: 1.1; }
+    .welcome-copy { margin: 10px 0 0; color: var(--muted); }
+    .welcome-profiles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .welcome-profiles:empty { display: none; }
+    .welcome-form { display: grid; gap: 16px; margin-top: 20px; }
+    .welcome-form .profile-field { flex: 1; }
+    .welcome-form .text-control { width: 100%; min-height: 48px; font-size: 16px; }
+    .ranking-choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 0; padding: 0; border: 0; }
+    .ranking-choice legend { margin-bottom: 8px; color: var(--purple-dark); font-size: 15px; font-weight: 850; }
+    .ranking-option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 60px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      cursor: pointer;
+    }
+    .ranking-option:has(input:checked) { border-color: var(--purple); background: #f5effa; box-shadow: 0 0 0 2px rgb(81 39 121 / 10%); }
+    .ranking-option input { flex: 0 0 auto; accent-color: var(--purple); }
+    .ranking-option span { display: grid; gap: 2px; }
+    .ranking-option strong { color: var(--ink); font-size: 14px; }
+    .ranking-option small { color: var(--muted); font-size: 12px; line-height: 1.3; }
+    .welcome-submit-row { display: flex; justify-content: flex-end; }
+    .welcome-status { margin-top: 10px; }
+    .welcome-screen[hidden], #app-content[hidden] { display: none; }
+    .layout[hidden], #all-time-panel[hidden] { display: none; }
 
     .weekly-menu-panel {
       border-top: 4px solid var(--yellow);
@@ -253,6 +297,25 @@
     .filter-control:last-child { margin-left: auto; }
     .catalog-controls, .add-food-row { display: flex; gap: 10px; }
     .catalog-controls { margin: 22px 0 18px; }
+    .rank-order-button {
+      min-height: 40px;
+      padding: 0 12px;
+      border: 1px solid #d6c9e6;
+      border-radius: 8px;
+      background: white;
+      color: var(--purple);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .rank-order-button:hover { background: #f5effa; }
+    .rank-order-button[aria-pressed="true"] {
+      border-color: var(--purple);
+      background: var(--purple);
+      color: white;
+    }
+    .rank-order-button[aria-pressed="true"]:hover { background: var(--purple-dark); }
+    .ranking-toggle-row { display: flex; justify-content: flex-end; margin: -8px 0 14px; }
     .search-control, .text-control {
       min-width: 0;
       min-height: 42px;
@@ -294,6 +357,9 @@
       border-color: #e6ce6d;
       background: linear-gradient(110deg, #fffdf4, #fff 70%);
     }
+    .food-row.rank-first { border: 2px solid #c28b08; }
+    .food-row.rank-second { border: 2px solid #9ca8b3; }
+    .food-row.rank-third { border: 2px solid #b87333; }
     .rank-number {
       display: grid;
       width: 34px;
@@ -451,12 +517,13 @@
       display: flex;
       grid-column: 1 / -1;
       justify-content: flex-end;
-      gap: 2px;
+      gap: 4px;
       width: 100%;
       padding-top: 5px;
       border-top: 1px solid rgb(219 210 235 / 65%);
       touch-action: none;
     }
+    .star-cell { position: relative; flex: 0 0 13px; width: 13px; height: 34px; }
     .rating-feedback { margin-top: 9px; }
     .rating-feedback-prompt { margin: 0 0 6px; color: var(--muted); font-size: 12px; font-weight: 700; }
     .rating-feedback-options { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -473,8 +540,8 @@
     }
     .rating-feedback-option[aria-pressed="true"] { border-color: var(--purple); background: #f3edf8; color: var(--purple-dark); }
     .star {
-      position: relative;
-      flex: 0 0 13px;
+      position: absolute;
+      inset: 0;
       width: 13px;
       height: 34px;
       padding: 0;
@@ -485,17 +552,18 @@
       cursor: pointer;
       line-height: 1;
     }
+    .star-half-left { clip-path: inset(0 50% 0 0); }
+    .star-half-right { clip-path: inset(0 0 0 50%); }
     .star-glyph {
       position: absolute;
       top: 50%;
       left: 0;
-      width: 26px;
+      width: 13px;
       transform: translateY(-50%);
-      font-size: 20px;
+      font-size: 13px;
       text-align: left;
       white-space: nowrap;
     }
-    .star-half-right .star-glyph { left: -13px; }
     .star.active .star-glyph { color: var(--gold); }
     .star-display { display: inline-flex; gap: 0; vertical-align: -1px; }
     .star-display-star { color: #d1c9da; font-size: 13px; line-height: 1; }
@@ -505,6 +573,15 @@
       background: linear-gradient(90deg, var(--gold) 50%, #d1c9da 50%);
       background-clip: text;
       -webkit-background-clip: text;
+    }
+    .confetti-piece {
+      position: fixed;
+      z-index: 10000;
+      width: 5px;
+      height: 8px;
+      margin: -4px 0 0 -2.5px;
+      border-radius: 1px;
+      pointer-events: none;
     }
     .star:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
       outline: 3px solid #8c67b4;
@@ -630,6 +707,10 @@
 
     @media (max-width: 520px) {
       .district-link { max-width: 125px; text-align: right; }
+      .welcome-screen { min-height: calc(100svh - 70px); padding: 12px 18px 36px; }
+      .welcome-card { padding: 23px 18px; }
+      .ranking-choice { grid-template-columns: 1fr; }
+      .welcome-submit-row .primary-button { width: 100%; }
       .panel { padding: 18px 14px; }
       .section-heading { display: block; }
       .profile-form, .recommendation-controls { align-items: stretch; flex-direction: column; }
@@ -638,6 +719,7 @@
       .catalog-controls { flex-wrap: wrap; }
       .search-control { flex-basis: 100%; }
       .catalog-filter { margin-left: 0 !important; }
+      .ranking-toggle-row .rank-order-button { width: 100%; }
       .food-row { grid-template-columns: 30px 48px minmax(0, 1fr); gap: 8px 9px; padding: 11px; }
       .rank-number { width: 30px; height: 30px; }
       .food-photo { width: 48px; height: 48px; }
@@ -654,22 +736,42 @@
     <a class="district-link" href="https://www.waukeeschools.org/resources/menus/" target="_blank" rel="noreferrer">Waukee 6–12 menus ↗</a>
   </header>
 
-  <main>
+  <section class="welcome-screen" id="welcome-screen" aria-labelledby="welcome-title">
+    <div class="welcome-card">
+      <p class="eyebrow" style="color: var(--purple)">Waukee Lunch League</p>
+      <h1 class="welcome-title" id="welcome-title">Who’s rating today?</h1>
+      <p class="welcome-copy">Choose your name, then pick the lunch rankings you want to see.</p>
+      <div class="welcome-profiles" id="welcome-profiles" aria-label="Saved people"></div>
+      <form class="welcome-form" id="welcome-form">
+        <div class="profile-field">
+          <label for="welcome-name">Name or nickname</label>
+          <input class="text-control" id="welcome-name" type="text" maxlength="32" placeholder="Enter a name" autocomplete="name" required>
+        </div>
+        <fieldset class="ranking-choice">
+          <legend>What would you like to rank?</legend>
+          <label class="ranking-option">
+            <input type="radio" name="ranking-scope" value="week" checked>
+            <span><strong>This week’s lunches</strong><small>Rank this week’s entrees</small></span>
+          </label>
+          <label class="ranking-option">
+            <input type="radio" name="ranking-scope" value="month">
+            <span><strong>Full month</strong><small>Rank the full December catalog</small></span>
+          </label>
+        </fieldset>
+        <div class="welcome-submit-row"><button class="primary-button" type="submit">Start rating</button></div>
+      </form>
+      <p class="status welcome-status" id="welcome-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <main id="app-content" hidden>
     <section class="hero" aria-labelledby="page-title">
       <p class="eyebrow">Waukee · Grades 6–12</p>
-      <h1 id="page-title">What’s worth<br>lunch this week?</h1>
-      <p class="hero-copy">All the Waukee High lunch entrees for this week, with the days they’re served. Rate your favorites and see them rise.</p>
+      <h1 id="page-title">Rank your lunch favorites</h1>
+      <p class="hero-copy" id="hero-copy">Choose a menu below to get started.</p>
     </section>
 
     <section class="panel profile-panel" aria-label="People using this device">
-      <div class="section-heading">
-        <div>
-          <p class="profile-kicker">Start here · Step 1</p>
-          <h2 class="profile-title">Who’s rating today?</h2>
-          <p class="profile-instructions">Choose your name below, or tap New person to add one. Then rate and comment on the foods.</p>
-          <p class="profile-note">Each person has their own ratings and comments saved on this device.</p>
-        </div>
-      </div>
       <div class="profile-tabs" id="profile-tabs" role="tablist" aria-label="Choose a person"></div>
       <button class="utility-button profile-delete" id="delete-person" type="button" hidden>Delete selected person</button>
       <form class="profile-form" id="profile-form" hidden>
@@ -683,7 +785,7 @@
       <p class="status profile-status" id="profile-status" role="status"></p>
     </section>
 
-    <div class="layout">
+    <div class="layout" id="weekly-ranking-view">
       <section class="panel weekly-menu-panel" aria-labelledby="menu-title">
         <div class="section-heading">
           <div>
@@ -718,6 +820,9 @@
             <option value="Sides &amp; other">Sides &amp; other</option>
           </select>
         </div>
+        <div class="ranking-toggle-row">
+          <button class="rank-order-button" type="button" data-order-list="week" aria-pressed="false">Auto-sort by ranking: Off</button>
+        </div>
 
         <div class="menu-list" id="menu-list" aria-live="polite"></div>
         <p class="status" id="status" role="status"></p>
@@ -744,7 +849,7 @@
       </aside>
     </div>
 
-    <section class="panel" aria-labelledby="all-time-title" style="margin-top: 22px">
+    <section class="panel" id="all-time-panel" aria-labelledby="all-time-title" style="margin-top: 22px">
       <div class="section-heading">
         <div>
           <h2 id="all-time-title">All-time food rankings</h2>
@@ -768,6 +873,9 @@
           <option value="Beef &amp; pork">Beef &amp; pork</option>
           <option value="Sides &amp; other">Sides &amp; other</option>
         </select>
+      </div>
+      <div class="ranking-toggle-row">
+        <button class="rank-order-button" type="button" data-order-list="month" aria-pressed="false">Auto-sort by ranking: Off</button>
       </div>
       <div class="menu-list" id="all-time-list" aria-live="polite"></div>
       <form class="add-food" id="add-food-form">
@@ -811,6 +919,16 @@
       const WEEK_RATINGS_KEY = "lunch-league-waukee-high-2026-12-07";
       const ALL_TIME_RATINGS_KEY = "lunch-league-waukee-high-all-time-ratings-v1";
       const ALL_TIME_FOODS_KEY = "lunch-league-waukee-high-all-time-foods-v1";
+      const welcomeScreen = document.querySelector("#welcome-screen");
+      const appContent = document.querySelector("#app-content");
+      const welcomeProfiles = document.querySelector("#welcome-profiles");
+      const welcomeForm = document.querySelector("#welcome-form");
+      const welcomeNameInput = document.querySelector("#welcome-name");
+      const welcomeStatus = document.querySelector("#welcome-status");
+      const weeklyRankingView = document.querySelector("#weekly-ranking-view");
+      const allTimePanel = document.querySelector("#all-time-panel");
+      const pageTitle = document.querySelector("#page-title");
+      const heroCopy = document.querySelector("#hero-copy");
       const profileTabs = document.querySelector("#profile-tabs");
       const profileForm = document.querySelector("#profile-form");
       const profileNameInput = document.querySelector("#profile-name");
@@ -966,8 +1084,10 @@
       const filterInput = document.querySelector("#filter");
       const categoryFilter = document.querySelector("#category-filter");
       const list = document.querySelector("#menu-list");
+      const weeklyOrderButtons = [...document.querySelectorAll('[data-order-list="week"]')];
       const status = document.querySelector("#status");
       const allTimeList = document.querySelector("#all-time-list");
+      const allTimeOrderButtons = [...document.querySelectorAll('[data-order-list="month"]')];
       const allTimeStatus = document.querySelector("#all-time-status");
       const foodSearch = document.querySelector("#food-search");
       const allTimeFilter = document.querySelector("#all-time-filter");
@@ -985,6 +1105,8 @@
       let addedFoods = readAddedFoods();
       let showNewPerson = state.profiles.length === 0;
       let priorActiveProfileId = null;
+      let weeklyAutoSort = false;
+      let allTimeAutoSort = false;
 
       function createId() {
         return crypto.randomUUID();
@@ -1051,6 +1173,39 @@
 
       function currentProfile() {
         return state.profiles.find(person => person.id === state.activeProfileId) || null;
+      }
+
+      function enterApp(person) {
+        const selectedScope = document.querySelector('input[name="ranking-scope"]:checked').value;
+        const weeklyMode = selectedScope === "week";
+        state.activeProfileId = person.id;
+        showNewPerson = false;
+        saveState();
+        weeklyRankingView.hidden = !weeklyMode;
+        allTimePanel.hidden = weeklyMode;
+        pageTitle.textContent = weeklyMode ? "What’s worth lunch this week?" : "Rank the full month";
+        heroCopy.textContent = weeklyMode
+          ? "Browse this week’s Waukee High entrees, see when they’re served, and rate your favorites."
+          : "Explore and rate the full December Waukee High lunch catalog, then see the top-ranked foods.";
+        welcomeScreen.hidden = true;
+        appContent.hidden = false;
+        renderAll();
+      }
+
+      function renderWelcomeProfiles() {
+        welcomeProfiles.replaceChildren();
+        state.profiles.forEach(person => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "profile-tab";
+          button.textContent = person.name;
+          button.setAttribute("aria-label", `Use ${person.name}`);
+          button.addEventListener("click", () => {
+            welcomeNameInput.value = person.name;
+            welcomeNameInput.focus();
+          });
+          welcomeProfiles.append(button);
+        });
       }
 
       function showStatus(message, target = status) {
@@ -1153,6 +1308,34 @@
         return Number.isInteger(rating) ? String(rating) : rating.toFixed(1);
       }
 
+      function compareByRating(first, second) {
+        return (second.rating || 0) - (first.rating || 0) || first.name.localeCompare(second.name);
+      }
+
+      function getDisplayItems(items, autoSortEnabled) {
+        return autoSortEnabled ? [...items].sort(compareByRating) : items;
+      }
+
+      function updateOrderButtons(buttons, autoSortEnabled) {
+        buttons.forEach(button => {
+          button.textContent = `Auto-sort by ranking: ${autoSortEnabled ? "On" : "Off"}`;
+          button.setAttribute("aria-pressed", String(autoSortEnabled));
+        });
+      }
+
+      function toggleRankingOrder(scope) {
+        if (scope === "week") {
+          weeklyAutoSort = !weeklyAutoSort;
+          updateOrderButtons(weeklyOrderButtons, weeklyAutoSort);
+          render();
+          return;
+        }
+
+        allTimeAutoSort = !allTimeAutoSort;
+        updateOrderButtons(allTimeOrderButtons, allTimeAutoSort);
+        renderAllTime();
+      }
+
       function createStarDisplay(rating) {
         const display = document.createElement("span");
         display.className = "star-display";
@@ -1164,6 +1347,35 @@
           display.append(star);
         }
         return display;
+      }
+
+      function burstConfetti(origin) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const bounds = origin.getBoundingClientRect();
+        const centerX = bounds.left + bounds.width / 2;
+        const centerY = bounds.top + bounds.height / 2;
+        const colors = ["#512779", "#f5d35f", "#3d8b72", "#e06b50", "#4b9fc2"];
+
+        for (let index = 0; index < 14; index += 1) {
+          const piece = document.createElement("span");
+          piece.className = "confetti-piece";
+          piece.setAttribute("aria-hidden", "true");
+          piece.style.left = `${centerX}px`;
+          piece.style.top = `${centerY}px`;
+          piece.style.backgroundColor = colors[index % colors.length];
+          document.body.append(piece);
+
+          const angle = (Math.PI * 2 * index) / 14;
+          const distance = 24 + Math.random() * 30;
+          const offsetX = Math.cos(angle) * distance;
+          const offsetY = Math.sin(angle) * distance + 18;
+          const spin = (Math.random() - 0.5) * 540;
+          const animation = piece.animate([
+            { transform: "translate(0, 0) rotate(0deg) scale(.7)", opacity: 1 },
+            { transform: `translate(${offsetX}px, ${offsetY}px) rotate(${spin}deg) scale(.2)`, opacity: 0 }
+          ], { duration: 620, easing: "cubic-bezier(.15,.7,.35,1)" });
+          animation.onfinish = () => piece.remove();
+        }
       }
 
       function ratingFeedbackLevel(rating) {
@@ -1229,6 +1441,9 @@
       function createFoodRow(item, rankNumber, topPick, showAvailability, person, onRate, onToggleFeedback) {
         const row = document.createElement("article");
         row.className = `food-row${item.rating > 0 && topPick && item.name === topPick.name ? " is-top" : ""}`;
+        if (rankNumber === 1) row.classList.add("rank-first");
+        else if (rankNumber === 2) row.classList.add("rank-second");
+        else if (rankNumber === 3) row.classList.add("rank-third");
 
         const rank = document.createElement("div");
         rank.className = "rank-number";
@@ -1484,6 +1699,8 @@
           const value = draggedRatingValue;
           suppressPointerClick = true;
           requestAnimationFrame(() => { suppressPointerClick = false; });
+          const selectedStar = rating.querySelector(`.star[data-rating="${value}"]`);
+          if (selectedStar) burstConfetti(selectedStar);
           onRate(value);
         });
         rating.addEventListener("pointercancel", () => {
@@ -1491,9 +1708,15 @@
           draggedRatingValue = null;
           updateRatingPreview(item.rating);
         });
+        let starCell;
         for (let halfStep = 1; halfStep <= 10; halfStep += 1) {
           const value = halfStep / 2;
           const leftHalf = halfStep % 2 === 1;
+          if (leftHalf) {
+            starCell = document.createElement("span");
+            starCell.className = "star-cell";
+            rating.append(starCell);
+          }
           const star = document.createElement("button");
           star.type = "button";
           star.className = `star ${leftHalf ? "star-half-left" : "star-half-right"}${value <= item.rating ? " active" : ""}`;
@@ -1514,9 +1737,10 @@
               profileNameInput.focus();
               return;
             }
+            burstConfetti(star);
             onRate(value);
           });
-          rating.append(star);
+          starCell.append(star);
         }
 
         row.append(rank, photo, details, rating);
@@ -1527,8 +1751,9 @@
         const items = getItems();
         const person = currentProfile();
         if (storageWarning) showStatus("", status);
-        const ranked = [...items].sort((a, b) => (b.rating || 0) - (a.rating || 0) || a.name.localeCompare(b.name));
+        const ranked = [...items].sort(compareByRating);
         const ratedItems = ranked.filter(item => item.rating > 0);
+        const rankByName = new Map(ratedItems.map((item, index) => [item.name, index + 1]));
         const topPick = ratedItems[0];
         topPickName.textContent = topPick ? topPick.name : "Waiting for ratings";
         topPickRating.replaceChildren(createStarDisplay(topPick ? topPick.rating : 0));
@@ -1537,7 +1762,7 @@
         const ratingFilter = filterInput.value;
         const selectedCategory = categoryFilter.value;
         const selectedDate = dateFilter.value;
-        const visibleItems = ranked.filter(item =>
+        const visibleItems = getDisplayItems(items, weeklyAutoSort).filter(item =>
           (ratingFilter === "all" || (ratingFilter === "rated" ? item.rating > 0 : !item.rating)) &&
           (selectedCategory === "all" || item.category === selectedCategory) &&
           (selectedDate === "all" || item.availability.some(day => day.date === selectedDate))
@@ -1552,7 +1777,7 @@
         } else {
           visibleItems.forEach(item => list.append(createFoodRow(
             item,
-            item.rating ? ratedItems.findIndex(rated => rated.name === item.name) + 1 : 0,
+            rankByName.get(item.name) || 0,
             topPick,
             true,
             person,
@@ -1566,6 +1791,7 @@
             }
           )));
         }
+        updateOrderButtons(weeklyOrderButtons, weeklyAutoSort);
         if (storageWarning) showStatus("", status);
       }
 
@@ -1585,10 +1811,11 @@
         const search = foodSearch.value.trim().toLocaleLowerCase();
         const ratingFilter = allTimeFilter.value;
         const selectedCategory = allTimeCategoryFilter.value;
-        const items = getAllTimeItems()
-          .sort((a, b) => (b.rating || 0) - (a.rating || 0) || a.name.localeCompare(b.name));
-        const ratedItems = items.filter(item => item.rating > 0);
-        const visibleItems = items.filter(item =>
+        const items = getAllTimeItems();
+        const ranked = [...items].sort(compareByRating);
+        const ratedItems = ranked.filter(item => item.rating > 0);
+        const rankByName = new Map(ratedItems.map((item, index) => [item.name, index + 1]));
+        const visibleItems = getDisplayItems(items, allTimeAutoSort).filter(item =>
           item.name.toLocaleLowerCase().includes(search) &&
           (selectedCategory === "all" || item.category === selectedCategory) &&
           (ratingFilter === "all" || (ratingFilter === "rated" ? item.rating > 0 : !item.rating))
@@ -1603,7 +1830,7 @@
         } else {
           visibleItems.forEach(item => allTimeList.append(createFoodRow(
             item,
-            item.rating ? ratedItems.findIndex(rated => rated.name === item.name) + 1 : 0,
+            rankByName.get(item.name) || 0,
             ratedItems[0],
             false,
             person,
@@ -1618,6 +1845,7 @@
           )));
         }
 
+        updateOrderButtons(allTimeOrderButtons, allTimeAutoSort);
         if (storageWarning) showStatus("", allTimeStatus);
       }
 
@@ -1660,7 +1888,7 @@
         deletePersonButton.hidden = !currentProfile();
         if (storageWarning) showStatus("", profileStatus);
         else if (!currentProfile()) showStatus("Add a name to start rating and posting recommendations.", profileStatus);
-        else showStatus(`Currently rating as ${currentProfile().name}.`, profileStatus);
+        else showStatus("", profileStatus);
       }
 
       deletePersonButton.addEventListener("click", () => {
@@ -1737,6 +1965,8 @@
       foodSearch.addEventListener("input", renderAllTime);
       allTimeFilter.addEventListener("change", renderAllTime);
       allTimeCategoryFilter.addEventListener("change", renderAllTime);
+      weeklyOrderButtons.forEach(button => button.addEventListener("click", () => toggleRankingOrder("week")));
+      allTimeOrderButtons.forEach(button => button.addEventListener("click", () => toggleRankingOrder("month")));
 
       profileForm.addEventListener("submit", event => {
         event.preventDefault();
@@ -1766,6 +1996,33 @@
         profileNameInput.value = "";
         saveState();
         renderAll();
+      });
+
+      welcomeForm.addEventListener("submit", event => {
+        event.preventDefault();
+        const name = welcomeNameInput.value.trim();
+        if (!name) {
+          showStatus("Enter a name or nickname.", welcomeStatus);
+          welcomeNameInput.focus();
+          return;
+        }
+        const existingPerson = state.profiles.find(person => person.name.toLocaleLowerCase() === name.toLocaleLowerCase());
+        if (existingPerson) {
+          enterApp(existingPerson);
+          return;
+        }
+        const person = {
+          id: createId(),
+          name,
+          weekRatings: {},
+          allTimeRatings: {},
+          weekRatingFeedback: {},
+          allTimeRatingFeedback: {},
+          comments: {}
+        };
+        state.profiles.push(person);
+        welcomeNameInput.value = "";
+        enterApp(person);
       });
 
       cancelProfileButton.addEventListener("click", () => {
@@ -1860,6 +2117,7 @@
         renderAll();
       });
 
+      renderWelcomeProfiles();
       renderAll();
     })();
   </script>
